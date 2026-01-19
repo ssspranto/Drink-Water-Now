@@ -18,6 +18,7 @@ def drink_water():
 def main():
     while(True):
         drink_water()
-        t.sleep(1)
+        t.sleep(5400)
 
-main()
+if __name__ == "__main__":
+    main()
