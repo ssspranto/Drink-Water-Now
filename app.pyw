@@ -1,8 +1,12 @@
 import time as t
 import tkinter as tk
 import sys
+import winsound as ws
+import threading as th
 
 water_intake = 0
+def alert_beep():
+    ws.PlaySound("audio/alert.wav", flags=ws.SND_FILENAME)    
 
 def close_program():
     sys.exit()
@@ -21,10 +25,12 @@ def drink_water():
 
 def main():
     while(True):
+        nt = th.Thread(name="Play sound", target=alert_beep, daemon=True)
+        nt.start()
         drink_water()
         global water_intake
         water_intake += 250
-        t.sleep(4)
+        t.sleep(5400)
 
 if __name__ == "__main__":
     main()
