@@ -2,6 +2,8 @@ import time as t
 import tkinter as tk
 import sys
 
+water_intake = 0
+
 def close_program():
     sys.exit()
 
@@ -9,6 +11,8 @@ def drink_water():
     window = tk.Tk()
     window.title("Drink Water Now")
     window.geometry("500x500")
+    lbl = tk.Label(window, text=f"You have drunk {water_intake} ml water.", font=("Arial", 15))
+    lbl.pack()
     window.protocol("WM_DELETE_WINDOW", close_program)
     button = tk.Button()
     button.place(relx=0.5, rely=0.5, anchor=tk.CENTER)
@@ -18,7 +22,9 @@ def drink_water():
 def main():
     while(True):
         drink_water()
-        t.sleep(5400)
+        global water_intake
+        water_intake += 250
+        t.sleep(4)
 
 if __name__ == "__main__":
     main()
