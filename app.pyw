@@ -28,7 +28,7 @@ def drink_water():
 
 def submit():
     global water_intake
-    water_intake = prompt_var.get()
+    water_intake = int(prompt_var.get())
     prompt.destroy()
 
 def initial_run():
